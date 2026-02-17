@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Israt Jahan · Web & App Developer</title>
+    <!-- Font Awesome 5 (free) -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <!-- Google Fonts: Inter + fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header section with contact chips */
+        .header-wrapper {
+            background: linear-gradient(145deg, #0b2b40 0%, #123b4e 100%);
+            color: white;
+            padding: 2rem 2.5rem 1.8rem 2.5rem;
+        }
+
+        .name-title h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 0.2rem;
+        }
+
+        .name-title .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .subhead i {
+            font-size: 1rem;
+            color: #aad3e6;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 2.5rem;
+            margin-top: 1.5rem;
+            background: rgba(255,255,255,0.06);
+            padding: 1rem 1.4rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item i {
+            width: 1.4rem;
+            color: #7bc5e0;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .contact-item a, .contact-item span {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            border-bottom: 1px dotted rgba(255,255,255,0.3);
+        }
+
+        .contact-item a:hover {
+            border-bottom: 1px solid white;
+        }
+
+        /* main two column layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+            background: #f9fbfd;
+        }
+
+        /* left panel */
+        .left-panel {
+            background: white;
+            padding: 2rem 1.8rem 2rem 2rem;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .right-panel {
+            padding: 2rem 2rem 2rem 1.8rem;
+            background: white;
+        }
+
+        .section {
+            margin-bottom: 2.2rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #1f4a5c;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #dceef5;
+            padding-bottom: 0.4rem;
+        }
+
+        .section-title i {
+            color: #0f6179;
+            width: 1.6rem;
+            font-size: 1.1rem;
+        }
+
+        /* skills chips */
+        .skill-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-cat {
+            font-weight: 600;
+            color: #21409a;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            background: #eaf3f8;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tag {
+            background: #e6f0f5;
+            color: #113946;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #bddbe8;
+        }
+
+        /* profile text */
+        .profile-text {
+            font-size: 0.95rem;
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+
+        /* education / experience list */
+        .list-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .list-item .title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0b2b3b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .list-item .sub {
+            font-weight: 500;
+            color: #2d5a6e;
+            font-size: 0.9rem;
+        }
+
+        .list-item .date-gpa {
+            font-size: 0.85rem;
+            color: #3e6b7e;
+            background: #eaf0f5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        .list-item .desc {
+            font-size: 0.88rem;
+            color: #415a70;
+            margin-top: 0.1rem;
+        }
+
+        .divider-light {
+            height: 1px;
+            background: #deecf2;
+            margin: 1rem 0;
+        }
+
+        /* project cards (right panel) */
+        .project-card {
+            background: #f5faff;
+            border-radius: 18px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid #d5e6f0;
+            transition: 0.1s ease;
+        }
+
+        .project-card:hover {
+            border-color: #79b8d1;
+            background: #f0f9ff;
+        }
+
+        .project-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #003153;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-name i {
+            color: #1d6f8b;
+            font-size: 1rem;
+        }
+
+        .project-links a {
+            color: #1e6f9f;
+            margin-left: 0.8rem;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-bottom: 1px dashed #9ac2d9;
+        }
+
+        .project-links a:hover {
+            color: #0b4157;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.7rem;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .tech-badge {
+            background: white;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0c546c;
+            border: 1px solid #bed9e7;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        /* reference cards */
+        .ref-item {
+            background: #f3f9fd;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #328faa;
+        }
+
+        .ref-name {
+            font-weight: 700;
+            color: #022f40;
+        }
+
+        .ref-title {
+            font-size: 0.85rem;
+            color: #2c5f73;
+            font-style: italic;
+        }
+
+        .ref-contact {
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .ref-contact i {
+            color: #0a5169;
+            width: 1.2rem;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0b2b3b;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            margin: 0.5rem 0 0.2rem;
+        }
+
+        .github-link i {
+            font-size: 1rem;
+        }
+
+        .footer-note {
+            background: #eaf2f7;
+            padding: 1rem 2.5rem;
+            font-size: 0.8rem;
+            color: #2d5f74;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            border-top: 1px solid #cbe0ea;
+        }
+
+        @media (max-width: 800px) {
+            .main-content { grid-template-columns: 1fr; }
+            .left-panel { border-right: 0; }
+            .header-wrapper { padding: 1.5rem; }
+            .contact-grid { border-radius: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- header: name + contact -->
+        <div class="header-wrapper">
+            <div class="name-title">
+                <h1>Israt Jahan</h1>
+                <div class="subhead">
+                    <i class="fas fa-code"></i> Web & App Developer 
+                    <span style="margin:0 6px">•</span> 
+                    <i class="fas fa-mobile-alt"></i> Flutter • Angular
+                </div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>+880 1679603751</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:Isratnila96@gmail.com">Isratnila96@gmail.com</a></div>
+                <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/IsratJahan909" target="_blank">github.com/IsratJahan909</a></div>
+                <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/israt-jahan" target="_blank">linkedin.com/in/israt-jahan</a></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span>House 862, Hiru Mia Road, Manda, Mugda, Dhaka</span></div>
+            </div>
+        </div>
+
+        <!-- main two columns -->
+        <div class="main-content">
+            <!-- LEFT panel: skills, education, training, experience, references -->
+            <div class="left-panel">
+                <!-- SKILLS -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-cogs"></i>Skills</div>
+                    <div class="skill-block">
+                        <div class="skill-cat">FRONTEND</div>
+                        <div class="skill-items">
+                            <span class="skill-tag">ANGULAR</span><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">BOOTSTRAP</span>
+                        </div>
+                    </div>
+                    <div class="skill-block">
+                        <div class="skill-cat">BACKEND</div>
+                        <div class="skill-items">
+                            <span class="skill-tag">JAVASCRIPT</span><span class="skill-tag">JAVA</span><span class="skill-tag">SPRING BOOT</span><span class="skill-tag">REST API</span>
+                        </div>
+                    </div>
+                    <div class="skill-block">
+                        <div class="skill-cat">MOBILE</div>
+                        <div class="skill-items">
+                            <span class="skill-tag">ANDROID</span><span class="skill-tag">FLUTTER</span>
+                        </div>
+                    </div>
+                    <div class="skill-block">
+                        <div class="skill-cat">DATABASE</div>
+                        <div class="skill-items">
+                            <span class="skill-tag">MYSQL</span><span class="skill-tag">POSTGRESQL</span><span class="skill-tag">ORACLE</span>
+                        </div>
+                    </div>
+                    <div class="skill-block">
+                        <div class="skill-cat">OTHER</div>
+                        <div class="skill-items">
+                            <span class="skill-tag">JWT SECURITY</span><span class="skill-tag">SWAGGER UI</span><span class="skill-tag">GITHUB</span><span class="skill-tag">UML</span>
+                            <span class="skill-tag">DOCKER</span><span class="skill-tag">MAVEN</span><span class="skill-tag">FIREBASE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-user-circle"></i>Profile</div>
+                    <div class="profile-text">
+                        Aspiring Software Developer with professional training in web and mobile application development under the ISDB-BISEW IT Scholarship Program and hands-on project experience. Working knowledge of Java, Spring Boot, Angular, Android, and Flutter. MBA graduate with strong motivation, teamwork skills, and a commitment to continuous learning.
+                    </div>
+                </div>
+
+                <!-- EDUCATION -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-graduation-cap"></i>Education</div>
+                    <div class="list-item">
+                        <div class="title">MBA, Major in Management <span class="date-gpa">2019-2020 CGPA 2.84</span></div>
+                        <div class="sub">KABI NAZRUL GOVT. COLLEGE</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="title">BBA, Major in Management <span class="date-gpa">2014-2015 CGPA 2.93</span></div>
+                        <div class="sub">KABI NAZRUL GOVT. COLLEGE</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="title">HSC, Group of Business Study <span class="date-gpa">2011-2013 GPA 5.00</span></div>
+                        <div class="sub">CENTRAL WOMEN'S COLLEGE</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="title">SSC, Group of Commerce <span class="date-gpa">2009-2010 GPA 4.81</span></div>
+                        <div class="sub">MANIKNAGAR MODEL HIGH SCHOOL</div>
+                    </div>
+                </div>
+
+                <!-- TRAINING -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-laptop-code"></i>Training</div>
+                    <div class="list-item">
+                        <div class="title">Diploma in Web and Application Development</div>
+                        <div class="desc">IsDB-BISEW IT Scholarship Programs · Duration: 788 hrs</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="title">Graphics Design (Adobe Photoshop)</div>
+                        <div class="desc">ITSourse · Duration: 3 months</div>
+                    </div>
+                </div>
+
+                <!-- EXPERIENCE (Part Time) -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-briefcase"></i>Experience</div>
+                    <div class="list-item">
+                        <div class="title">Data Entry (Part Time) <span class="date-gpa">4 years (approx.)</span></div>
+                        <div class="desc">Drink Well</div>
+                    </div>
+                </div>
+
+                <!-- REFERENCES -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-address-book"></i>References</div>
+                    <div class="ref-item">
+                        <div class="ref-name">G M SAIFUL ALAM</div>
+                        <div class="ref-title">Faculty, IsDB-BISEW IT Scholarship Programme (IDB) · The Computers Ltd., Dhaka</div>
+                        <div class="ref-contact"><i class="fas fa-phone"></i> +8801712922516 <span>|</span> <i class="fas fa-envelope"></i> gmsaiful71@gmail.com</div>
+                    </div>
+                    <div class="ref-item">
+                        <div class="ref-name">MD. MOSHAIDUL ISLAM</div>
+                        <div class="ref-title">Project Consultant, IsDB-BISEW IDB Bhaban, Dhaka</div>
+                        <div class="ref-contact"><i class="fas fa-phone"></i> +8801711071219 <span>|</span> <i class="fas fa-envelope"></i> moshaidul@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT panel: projects, extra links, maybe training/gpa details? but already left. projects are here -->
+            <div class="right-panel">
+                <!-- GITHUB & LINK SUMMARY (already in header but small booster) -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                    <a class="github-link" href="https://github.com/IsratJahan909" target="_blank"><i class="fab fa-github"></i> github.com/IsratJahan909</a>
+                    <span style="background:#edf3f8; border-radius:30px; padding:0.4rem 1.2rem; font-size:0.9rem;"><i class="fas fa-calendar-alt"></i> 366010208</span>
+                    <!-- GPA badges? optional -->
+                </div>
+
+                <!-- PROJECTS section (detailed) -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-rocket"></i>Projects</div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-name"><i class="fas fa-users-cog"></i> HR & PAYROLL MANAGEMENT SYSTEM</div>
+                            <div class="project-links">
+                                <a href="https://github.com/IsratJahan909/Angular-Spring-Version.git" target="_blank"><i class="fab fa-github"></i> repo</a>
+                            </div>
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-badge">Spring Boot</span><span class="tech-badge">Angular</span><span class="tech-badge">MySQL</span>
+                        </div>
+                        <div style="font-size:0.88rem; margin-top:8px;">HR & Payroll (Angular + Spring) – full stack CRUD, JWT security.</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-name"><i class="fas fa-building"></i> BRAC</div>
+                            <div class="project-links">
+                                <a href="https://github.com/IsratJahan909/1-HTML-CSS-Bootstrap" target="_blank"><i class="fab fa-github"></i> code</a>
+                            </div>
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-badge">HTML</span><span class="tech-badge">Bootstrap</span><span class="tech-badge">CSS</span>
+                        </div>
+                        <div style="font-size:0.88rem;">Static frontend layout for BRAC (training demo).</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-name"><i class="fas fa-coffee"></i> COFFEE SHOP</div>
+                            <div class="project-links">
+                                <a href="https://github.com/IsratJahan909/1-HTML-CSS-Bootstrap" target="_blank"><i class="fab fa-github"></i> frontend</a>
+                            </div>
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-badge">HTML</span><span class="tech-badge">Bootstrap</span><span class="tech-badge">CSS</span>
+                        </div>
+                        <div style="font-size:0.88rem;">Responsive coffee shop UI (same repo but different page).</div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-name"><i class="fas fa-mobile-alt"></i> HR & PAYROLL (Flutter)</div>
+                            <div class="project-links">
+                                <a href="https://github.com/IsratJahan909/flutter_spring_hr" target="_blank"><i class="fab fa-github"></i> flutter_spring_hr</a>
+                            </div>
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-badge">Flutter</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">PostgreSQL</span>
+                        </div>
+                        <div style="font-size:0.88rem;">HR mobile app with Spring backend, PostgreSQL, REST integration.</div>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL: extra links for clarity (UML, Docker etc mention) -->
+                <div style="background:#e7f2f9; border-radius:20px; padding:1rem 1.2rem; margin-top:1rem;">
+                    <i class="fas fa-tools" style="color:#1a5f79; margin-right:8px;"></i>
+                    <span style="font-weight:500;">Tools & methods:</span> JWT, Swagger UI, UML, Docker, Maven, Firebase (familiar).
+                </div>
+
+                <!-- duplicate GPA ref, but already in education; also reference call -->
+                <div style="margin-top: 1.5rem; font-size:0.9rem; background:#fefefe; border-radius:24px; padding:1rem; border:1px solid #cce3ed;">
+                    <i class="fas fa-certificate" style="color:#0a5169;"></i> <strong>CGPA:</strong> MBA 2.84, BBA 2.93, HSC 5.00, SSC 4.81 <br>
+                    <span style="color:#266a81;"><i class="far fa-clock"></i> Diploma (Web/App) 788h + Graphics 3mo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer line with misc -->
+        <div class="footer-note">
+            <span><i class="far fa-id-card"></i> Israt Jahan — Web & App Developer</span>
+            <span><i class="fas fa-database"></i> reference: GM Saiful Alam & Md. Moshaidul Islam</span>
+        </div>
+    </div>
+    <!-- small watermark (optional) -->
+    <div style="text-align:center; margin-top:0.8rem; color:#8ba3b4; font-size:0.7rem;">portfolio – built from cv details</div>
+</body>
+</html>
